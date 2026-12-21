@@ -100,6 +100,7 @@ const title = `${p.name}: ${p.kind}. ${ui[lang].title.split(',')[0]}`;
                 <p class="case-pub-title">{x.title}</p>
                 <p>{x.venue}, {x.year}. <span class="case-pub-status">{x.status}.</span></p>
                 {x.authors && <p class="case-pub-authors">{x.authors}</p>}
+                {x.doi && <p class="case-pub-doi">DOI: <a href={`https://doi.org/${x.doi}`} target="_blank" rel="noopener">{x.doi}</a></p>}
               </li>
             ))}
           </ul>
@@ -305,6 +306,13 @@ const title = `${p.name}: ${p.kind}. ${ui[lang].title.split(',')[0]}`;
   }
   .case-pub-status {
     font-weight: 700;
+  }
+  .case-pub-doi {
+    overflow-wrap: anywhere;
+  }
+  .case-pub-doi a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
   .case-pub-authors {
     color: var(--ink);

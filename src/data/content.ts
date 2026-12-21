@@ -216,6 +216,7 @@ export type Publication = {
   status: string;
   title: string;
   authors?: string;
+  doi?: string;
   project: 'lyfia' | 'recuperavc';
 };
 
@@ -223,36 +224,40 @@ export const publications: Record<Lang, Publication[]> = {
   pt: [
     {
       year: '2026',
-      venue: 'XXI Congresso Brasileiro de Informática em Saúde (CBIS)',
-      status: 'Artigo original, apresentado',
+      venue: 'Journal of Health Informatics, v. 18, edição especial do XXI Congresso Brasileiro de Informática em Saúde (CBIS)',
+      status: 'Artigo original, publicado',
       title: 'RecuperAVC: Plataforma Digital para Monitoramento Longitudinal da Reabilitação Pós-AVC Baseada em Biomarcadores',
       authors: 'Fellipe Gabriel, Paulo Eduardo Bayer Kresko e Alessandro Brawerman',
+      doi: '10.59681/2175-4411.v18.iEspecial.2026.1808',
       project: 'recuperavc',
     },
     {
       year: '2026',
-      venue: 'VI Congresso Brasileiro de Saúde Pública (CONBRASP)',
-      status: 'Resumo expandido, aprovado',
+      venue: 'Anais do VI Congresso Brasileiro de Saúde Pública (CONBRASP)',
+      status: 'Resumo expandido, publicado',
       title: 'Desigualdades regionais no acesso à hemodiálise no SUS: análise preliminar e estruturação de um painel de monitoramento',
       authors: 'Fellipe Gabriel e Alessandro Brawerman',
+      doi: '10.51161/vi-conbrasp/94497',
       project: 'lyfia',
     },
   ],
   en: [
     {
       year: '2026',
-      venue: '21st Brazilian Congress of Health Informatics (CBIS)',
-      status: 'Full paper, presented',
+      venue: 'Journal of Health Informatics, vol. 18, special issue of the 21st Brazilian Congress of Health Informatics (CBIS)',
+      status: 'Full paper, published',
       title: 'RecuperAVC: Plataforma Digital para Monitoramento Longitudinal da Reabilitação Pós-AVC Baseada em Biomarcadores',
       authors: 'Fellipe Gabriel, Paulo Eduardo Bayer Kresko, and Alessandro Brawerman',
+      doi: '10.59681/2175-4411.v18.iEspecial.2026.1808',
       project: 'recuperavc',
     },
     {
       year: '2026',
-      venue: '6th Brazilian Congress of Public Health (CONBRASP)',
-      status: 'Extended abstract, accepted',
+      venue: 'Proceedings of the 6th Brazilian Congress of Public Health (CONBRASP)',
+      status: 'Extended abstract, published',
       title: 'Desigualdades regionais no acesso à hemodiálise no SUS: análise preliminar e estruturação de um painel de monitoramento',
       authors: 'Fellipe Gabriel and Alessandro Brawerman',
+      doi: '10.51161/vi-conbrasp/94497',
       project: 'lyfia',
     },
   ],

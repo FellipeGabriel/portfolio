@@ -20,6 +20,7 @@ const projectName = { lyfia: 'Lyfia', recuperavc: 'RecuperAVC' } as const;
           <h3 class="pub-title" lang={/[ãçõéêíóú]/i.test(p.title) ? 'pt-BR' : 'en'}>{p.title}</h3>
           <p class="pub-venue">{p.venue}<span class="pub-status-inline">. {p.status}</span></p>
           {p.authors && <p class="pub-authors">{p.authors}</p>}
+          {p.doi && <p class="pub-doi">DOI: <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">{p.doi}</a></p>}
         </div>
         <a class="arrow-link pub-project" href={routes[lang].project(p.project)}>{projectName[p.project]}</a>
       </li>
@@ -80,6 +81,14 @@ const projectName = { lyfia: 'Lyfia', recuperavc: 'RecuperAVC' } as const;
   }
   .pub-authors {
     color: var(--paper);
+  }
+  .pub-doi {
+    overflow-wrap: anywhere;
+  }
+  .pub-doi a {
+    color: var(--amber);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
   .pub-project {
     grid-column: 11 / span 2;

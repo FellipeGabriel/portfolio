@@ -34,8 +34,14 @@ export type Project = {
 };
 
 const lyfiaLinks: Record<Lang, Link[]> = {
-  pt: [{ label: 'Abrir o painel', href: 'https://lyfia.pages.dev', kind: 'web' }],
-  en: [{ label: 'Open the dashboard', href: 'https://lyfia.pages.dev', kind: 'web' }],
+  pt: [
+    { label: 'Abrir o painel', href: 'https://lyfia.pages.dev', kind: 'web' },
+    { label: 'Ler o resumo (DOI)', href: 'https://doi.org/10.51161/vi-conbrasp/94497', kind: 'web' },
+  ],
+  en: [
+    { label: 'Open the dashboard', href: 'https://lyfia.pages.dev', kind: 'web' },
+    { label: 'Read the abstract (DOI)', href: 'https://doi.org/10.51161/vi-conbrasp/94497', kind: 'web' },
+  ],
 };
 
 const btLinks: Record<Lang, Link[]> = {
@@ -47,10 +53,12 @@ const recLinks: Record<Lang, Link[]> = {
   pt: [
     { label: 'Ver na Google Play', href: 'https://play.google.com/store/apps/details?id=com.recuperavc', kind: 'play' },
     { label: 'Código no GitHub', href: 'https://github.com/PauloBayer/recuperavc', kind: 'github' },
+    { label: 'Ler o artigo (DOI)', href: 'https://doi.org/10.59681/2175-4411.v18.iEspecial.2026.1808', kind: 'web' },
   ],
   en: [
     { label: 'Get it on Google Play', href: 'https://play.google.com/store/apps/details?id=com.recuperavc', kind: 'play' },
     { label: 'Code on GitHub', href: 'https://github.com/PauloBayer/recuperavc', kind: 'github' },
+    { label: 'Read the paper (DOI)', href: 'https://doi.org/10.59681/2175-4411.v18.iEspecial.2026.1808', kind: 'web' },
   ],
 };
 
@@ -65,12 +73,12 @@ export const projects: Record<Lang, Project[]> = {
       facts: [
         'Pipeline reprodutível em R, com dados do DATASUS e do IBGE e rotas do OpenRouteService',
         'Painel em React 19 e TypeScript, com o mapa desenhado em Canvas 2D',
-        'Resumo expandido aprovado no CONBRASP 2026',
+        'Resumo expandido publicado nos anais do CONBRASP 2026',
       ],
       links: lyfiaLinks.pt,
-      cover: { src: lyfiaPainel, alt: 'Tela do painel Lyfia: mapa do Brasil com as regiões de saúde coloridas pelo número de máquinas ao alcance, ao lado de um gráfico da série 2017 a 2024.' },
+      cover: { src: lyfiaPainel, alt: 'Tela do painel Lyfia: mapa do Brasil com os municípios sem hemodiálise do SUS a até 60 km marcados em vermelho e as regiões sem nenhuma máquina hachuradas, ao lado do resumo nacional de 2024.' },
       secondary: [
-        { src: lyfiaMobile, alt: 'O painel Lyfia aberto num celular, com o mapa e a legenda.' },
+        { src: lyfiaMobile, alt: 'O painel Lyfia aberto num celular, com o mapa e a série de municípios sem serviço de 2017 a 2024.' },
       ],
       meta: [
         { label: 'Ano', value: '2026' },
@@ -93,7 +101,7 @@ export const projects: Record<Lang, Project[]> = {
             'Montei o pipeline em R com targets, que refaz só as etapas afetadas quando algo muda, e fixei as dependências com renv para que outra pessoa rode e chegue ao mesmo resultado.',
             'As ingestões gravam em SQLite e podem rodar de novo sem duplicar nada. Entram CNES, SIA/SUS, SIGTAP, IBGE, RIPSA e as rotas do OpenRouteService, cobrindo os 5.570 municípios.',
           ],
-          shot: { src: lyfiaDados, alt: 'Aba Dados do Lyfia: tabela com as regiões de saúde e lista de arquivos para baixar, cada um com licença e hash.', caption: 'A aba Dados publica as tabelas usadas no painel, com licença e hash de cada arquivo.' },
+          shot: { src: lyfiaDados, alt: 'Aba Dados do Lyfia: lista de arquivos CSV para baixar, com nível, anos, tamanho, licença e hash SHA-256 de cada um.', caption: 'A aba Dados publica as tabelas usadas no painel, com licença e hash de cada arquivo.' },
         },
         {
           heading: 'A análise',
@@ -102,7 +110,7 @@ export const projects: Record<Lang, Project[]> = {
             'Para saber se as regiões sem acesso se concentram no mapa, usei Moran global e LISA nas 450 regiões de saúde, com 99.999 permutações e correção de Benjamini-Hochberg.',
             'Na validação, o índice tem correlação de Spearman de −0,60 com o atendimento feito fora da região: onde o acesso é pior, mais gente se trata longe de casa.',
           ],
-          shot: { src: lyfiaMetodo, alt: 'Aba Método do Lyfia: diagrama passo a passo do cálculo do índice, com um serviço e as populações ao alcance dele.', caption: 'A aba Método mostra o cálculo do índice passo a passo.' },
+          shot: { src: lyfiaMetodo, alt: 'Aba Método do Lyfia: explicação do indicador E2SFCA com a fórmula da primeira etapa e o índice das seções.', caption: 'A aba Método explica o cálculo do índice, as fontes, os testes de sensibilidade e as limitações.' },
         },
         {
           heading: 'O painel',
@@ -123,7 +131,7 @@ export const projects: Record<Lang, Project[]> = {
       facts: [
         'Kotlin e Jetpack Compose, com Room guardando o histórico no aparelho',
         'Whisper.cpp integrado via JNI e compilado com o NDK',
-        'Artigo original apresentado no CBIS 2026',
+        'Artigo publicado no Journal of Health Informatics (CBIS 2026)',
       ],
       links: recLinks.pt,
       cover: { src: recHome, alt: 'Tela inicial do RecuperAVC com os três testes: raciocínio, reconhecimento de voz e coordenação motora.' },
@@ -246,12 +254,12 @@ export const projects: Record<Lang, Project[]> = {
       facts: [
         'Reproducible R pipeline using public health data (DATASUS), census data (IBGE), and OpenRouteService routes',
         'Dashboard in React 19 and TypeScript, with the map drawn in Canvas 2D',
-        'Extended abstract accepted at CONBRASP 2026',
+        'Extended abstract published in the CONBRASP 2026 proceedings',
       ],
       links: lyfiaLinks.en,
-      cover: { src: lyfiaPainel, alt: 'The Lyfia dashboard: a map of Brazil with health regions shaded by the number of machines within reach, next to a 2017 to 2024 trend chart.' },
+      cover: { src: lyfiaPainel, alt: 'The Lyfia dashboard: a map of Brazil with municipalities lacking public hemodialysis within 60 km marked in red and regions with no machine at all hatched, next to the 2024 national summary.' },
       secondary: [
-        { src: lyfiaMobile, alt: 'The Lyfia dashboard on a phone, showing the map and its legend.' },
+        { src: lyfiaMobile, alt: 'The Lyfia dashboard on a phone, showing the map and the 2017 to 2024 count of municipalities without a service.' },
       ],
       meta: [
         { label: 'Year', value: '2026' },
@@ -274,7 +282,7 @@ export const projects: Record<Lang, Project[]> = {
             'I built the pipeline in R with targets, which only reruns the steps affected by a change, and pinned the dependencies with renv so someone else can run it and get the same result.',
             'Ingestion writes to SQLite and can run again without duplicating anything. Sources are CNES, SIA/SUS, SIGTAP, IBGE, RIPSA, and OpenRouteService routes, covering all 5,570 municipalities.',
           ],
-          shot: { src: lyfiaDados, alt: "Lyfia's Data tab: a table of health regions and a list of downloadable files, each with its license and hash.", caption: 'The Data tab publishes the tables behind the dashboard, with a license and hash for each file.' },
+          shot: { src: lyfiaDados, alt: "Lyfia's Data tab: a list of downloadable CSV files with level, years, size, license, and SHA-256 hash for each.", caption: 'The Data tab publishes the tables behind the dashboard, with a license and hash for each file.' },
         },
         {
           heading: 'The analysis',
@@ -283,7 +291,7 @@ export const projects: Record<Lang, Project[]> = {
             "To check whether regions without access cluster on the map, I used global Moran's I and LISA across the 450 health regions, with 99,999 permutations and Benjamini-Hochberg correction.",
             'For validation, the index has a Spearman correlation of −0.60 with care received outside the region: where access is worse, more people travel away from home for treatment.',
           ],
-          shot: { src: lyfiaMetodo, alt: "Lyfia's Method tab: a step-by-step diagram of the index calculation, with one service and the populations within its reach.", caption: 'The Method tab walks through the index calculation step by step.' },
+          shot: { src: lyfiaMetodo, alt: "Lyfia's Method tab: an explanation of the E2SFCA indicator with the first-step formula and the section index.", caption: 'The Method tab explains the index calculation, data sources, sensitivity tests, and limitations.' },
         },
         {
           heading: 'The dashboard',
@@ -304,7 +312,7 @@ export const projects: Record<Lang, Project[]> = {
       facts: [
         'Kotlin and Jetpack Compose, with Room keeping the history on the device',
         'Whisper.cpp integrated through JNI and built with the NDK',
-        'Full paper presented at CBIS 2026',
+        'Paper published in the Journal of Health Informatics (CBIS 2026)',
       ],
       links: recLinks.en,
       cover: { src: recHome, alt: 'RecuperAVC home screen with the three tests: reasoning, speech recognition, and motor coordination.' },
