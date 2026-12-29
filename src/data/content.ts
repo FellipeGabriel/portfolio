@@ -161,7 +161,7 @@ export const work: Record<Lang, { jobs: Job[]; education: Job[] }> = {
       {
         role: 'Tecnólogo em Análise e Desenvolvimento de Sistemas',
         org: 'Universidade Federal do Paraná',
-        period: 'out. 2022 – dez. 2026 (previsão)',
+        period: 'out. 2022 – dez. 2026',
         lead: 'Pesquisa em saúde digital, que resultou no Lyfia e no RecuperAVC.',
         items: [
           'Num sistema hospitalar com microsserviços em Spring Boot e gateway em Node.js, fiz parte do back-end, a integração dos containers no Docker Compose e o envio de e-mail.',
@@ -196,7 +196,7 @@ export const work: Record<Lang, { jobs: Job[]; education: Job[] }> = {
       {
         role: 'Technologist Degree in Systems Analysis and Development',
         org: 'Federal University of Paraná (UFPR)',
-        period: 'Oct 2022 – Dec 2026 (expected)',
+        period: 'Oct 2022 – Dec 2026',
         lead: 'Digital health research that led to Lyfia and RecuperAVC.',
         items: [
           'On a hospital management system built as Spring Boot microservices behind a Node.js gateway, I worked on the backend, wired the containers together with Docker Compose, and built the email delivery.',
